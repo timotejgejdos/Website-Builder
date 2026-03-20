@@ -1,13 +1,18 @@
 @use '../base/mixins' as *;
 @use '../base/variables' as *;
-
-*, *::before, *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+@use '../base/reset';
 
 body {
     min-height: 100vh;
 }
 
+.page {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    @extend body
+}
+
+.form-item {
+    @include flex-row(1rem);
+    align-items: center;
+}
