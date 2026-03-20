@@ -22,7 +22,11 @@ p {
 
 input, textarea {
     padding: 0.5rem;
-    border: 1px solid $border;
+    border: 1px solid $border_input;
+    background-color: $bg;
+    &:focus {
+        outline: 0;
+    }
 }
 
 label {

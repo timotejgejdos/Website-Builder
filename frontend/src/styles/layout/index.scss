@@ -9,10 +9,70 @@ body {
 .page {
     display: grid;
     grid-template-rows: auto 1fr auto;
-    @extend body
+    @extend body;
 }
 
 .form-item {
     @include flex-row(1rem);
     align-items: center;
 }
+
+.dashboard {
+    display: flex;
+
+    & > * {
+        padding: 3rem 1.25rem;
+    }
+
+    aside {
+        min-width: 175px;
+        height: 100vh;
+        background-color: $primary;
+    }
+
+    main {
+        width: calc(100vw - 175px);
+        background-color: $bg;
+        .build-website__form {
+            @include flex-col(.75rem);
+            .form-section {
+                border: 1px solid $border_container;
+                width: 100%;
+                padding: 1.25rem;
+                .form-section__title {
+                    font-family: $apple_font;
+                    font-weight: normal;
+                    color: $gray;
+                }
+                hr {
+                    margin-block: 1rem;
+                    border: 0;
+                    border-top: 1px solid $border_container;
+                }
+                .form-table {
+                    display: block;
+                    tbody {
+                        width: 100%;
+                        @include grid-res(min(50%, 700px), 3rem, 1.25rem);
+                            
+                        .form-child {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            align-items: center;
+                            .field-label {
+                                color: $gray;
+                            }
+                            .form-item__input, .form-item__textarea {
+                                width: 100%;
+                            }
+                            
+                        }
+                        
+                    }
+                }
+            }
+        }
+        
+    }
+}
+

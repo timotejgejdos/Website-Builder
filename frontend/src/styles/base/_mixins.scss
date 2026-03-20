@@ -22,3 +22,16 @@
     flex-direction: row;
     gap: $gap;
 }
+
+@mixin grid-res($width: 500px, $col_gap: 0, $row_gap: 0) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax($width, 1fr));
+    column-gap: $col_gap;
+    row-gap: $row_gap;
+}
+
+@mixin grid-2col($gap: 1rem) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $gap;
+}
