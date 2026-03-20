@@ -1,0 +1,24 @@
+@use './variables' as *;
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin wrapper($max: $main_width, $perc: 100%) {
+    width: min($perc, $max);
+    margin-inline: auto;
+}
+
+@mixin flex-col($gap: 0) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+}
+
+@mixin flex-row($gap: 0) {
+    display: flex;
+    flex-direction: row;
+    gap: $gap;
+}
